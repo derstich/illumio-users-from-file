@@ -1,7 +1,8 @@
-# Illumio Bulk User Provisioning (Terraform)
+# Illumio Users from File (Terraform)
 
-Creates and manages **many Illumio Console users at once** via the Illumio Console Public REST API v3
-(`POST /api/public/v3/users`), from an HCL map and/or a CSV file.
+Creates **multiple Illumio Console users from a file** (CSV and/or `terraform.tfvars`) via the Illumio Console
+Public REST API v3 (`POST /api/public/v3/users`), and keeps them in sync: changes in the file update the
+users, removing a line removes the user.
 
 The official provider `illumio/illumio-core` has no resource for Console users, so this configuration uses
 the generic REST provider [`Mastercard/restapi`](https://registry.terraform.io/providers/Mastercard/restapi) (2.x).

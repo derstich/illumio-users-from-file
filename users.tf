@@ -1,4 +1,4 @@
-# Bulk creation of Illumio Console users via POST /api/public/v3/users.
+# Create Illumio Console users from a file via POST /api/public/v3/users.
 #
 # Users come from var.users (HCL map) and/or var.users_csv_file (CSV). Both are
 # keyed by e-mail address; on duplicates the HCL entry wins.
