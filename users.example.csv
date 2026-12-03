@@ -1,0 +1,4 @@
+email,first_name,last_name,roles,type
+jane.doe@example.com,Jane,Doe,admin,
+john.roe@example.com,John,Roe,policy_viewer;label_manager,
+sso.user@example.com,Sso,User,auditor,external

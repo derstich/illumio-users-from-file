@@ -1,0 +1,38 @@
+# Copy to terraform.tfvars and adjust. terraform.tfvars is excluded via .gitignore.
+
+console_url = "https://<subdomain>.illumio.ai"
+
+# Start credentials: API key of a service account with the Owner role.
+# Recommended: environment variables instead of this file:
+#   export TF_VAR_api_username=api_xxxxxxxxxxxxxxxxx
+#   export TF_VAR_api_secret=<secret>
+# api_username = "api_xxxxxxxxxxxxxxxxx"
+# api_secret   = "<secret>"
+
+# Optional: reuse the self-rotated key of illumio-api-key-rotation
+# (newest terraform-sa-*.json wins over api_username / api_secret)
+# credentials_dir = "../illumio-api-key-rotation/.credentials"
+
+# Users as HCL map, keyed by e-mail address
+users = {
+  "jane.doe@example.com" = {
+    first_name = "Jane"
+    last_name  = "Doe"
+    roles      = [{ role = "admin" }]
+  }
+  "john.roe@example.com" = {
+    first_name = "John"
+    last_name  = "Roe"
+    roles      = [{ role = "policy_viewer" }, { role = "label_manager" }]
+  }
+  "sso.user@example.com" = {
+    first_name = "Sso"
+    last_name  = "User"
+    type       = "external" # signs in via SAML/OIDC, no invitation e-mail
+    roles      = [{ role = "auditor" }]
+  }
+}
+
+# ... and/or as CSV (columns: email,first_name,last_name,roles[,type]; roles separated by ';')
+# users_csv_file    = "users.csv"
+# default_user_type = "local"

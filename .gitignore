@@ -1,0 +1,17 @@
+# Terraform state and local files
+*.tfstate
+*.tfstate.*
+*.tfplan
+tfplan
+.terraform/
+crash.log
+crash.*.log
+
+# Real values (users, credentials)
+*.tfvars
+*.tfvars.json
+!*.tfvars.example
+*.csv
+!users.example.csv
+.env
+.credentials/
